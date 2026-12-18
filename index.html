@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -239,15 +238,17 @@
             mostrarMsg('Validando acceso...', 'info');
 
             try {
+                const identificador = document.getElementById('login_usuario').value.trim();
                 const resp = await llamarAPI({
                     accion: 'login',
-                    identificador: document.getElementById('login_usuario').value.trim(),
+                    identificador: identificador,
                     password: document.getElementById('login_password').value
                 });
                 if (resp.ok) {
-                    mostrarMsg('¡Bienvenido, ' + resp.atleta.nombre + '!', 'ok');
-                    // Aquí guardas la sesión o rediriges a la evaluación/evolución:
-                    sessionStorage.setItem('atleta_mindcheck', JSON.stringify(resp.atleta));
+                    const atleta = resp.atleta || {};
+                    const idAtleta = (atleta.id || atleta.correo || atleta.email || identificador || '').trim();
+                    mostrarMsg('¡Bienvenido, ' + (atleta.nombre || 'Atleta') + '!', 'ok');
+                    sessionStorage.setItem('atleta_mindcheck', JSON.stringify(atleta));
                     window.location.href = "https://entulimite.github.io/espacioatleta/espacioatleta.html?atleta=" + encodeURIComponent(idAtleta);
                 } else {
                     mostrarMsg(resp.msg || 'No se pudo iniciar sesión.', 'error');
