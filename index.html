@@ -248,7 +248,7 @@
                     mostrarMsg('¡Bienvenido, ' + resp.atleta.nombre + '!', 'ok');
                     // Aquí guardas la sesión o rediriges a la evaluación/evolución:
                     sessionStorage.setItem('atleta_mindcheck', JSON.stringify(resp.atleta));
-                    window.location.href = 'https://entulimite.github.io/mind-check';
+                    window.location.href = "https://entulimite.github.io/espacioatleta/espacioatleta.html?atleta=" + encodeURIComponent(idAtleta);
                 } else {
                     mostrarMsg(resp.msg || 'No se pudo iniciar sesión.', 'error');
                 }
