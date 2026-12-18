@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso y Registro - @EnTuLímite Mind-Check</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full bg-white p-8 rounded-lg shadow-md">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">@EnTuLímite Mind-Check</h2>
+            <p class="text-sm text-gray-600">@EnTuLímite Performance & Lab</p>
+        </div>
+
+        <!-- Pestañas -->
+        <div class="flex border-b border-gray-200 mb-6 text-sm font-medium">
+            <button type="button" id="tabLogin" onclick="cambiarTab('login')" class="w-1/2 py-2 text-center border-b-2 border-indigo-600 text-indigo-600">
+                Iniciar Sesión
+            </button>
+            <button type="button" id="tabRegistro" onclick="cambiarTab('registro')" class="w-1/2 py-2 text-center border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                Crear Cuenta
+            </button>
+        </div>
+
+        <!-- 1. FORMULARIO DE INICIO DE SESIÓN -->
+        <form id="formLogin" onsubmit="iniciarSesion(event)" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Correo Electrónico o Número de Cuenta</label>
+                <input type="text" id="login_usuario" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="correo@ejemplo.com o cuenta">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Contraseña</label>
+                <input type="password" id="login_password" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+            </div>
+            <button type="submit" id="btnLogin" class="w-full py-2 px-4 rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                Entrar a Mind-Check
+            </button>
+            <div class="text-center pt-2">
+                <button type="button" onclick="cambiarTab('recuperar')" class="text-xs text-indigo-600 hover:underline">
+                    ¿Olvidaste tu contraseña?
+                </button>
+            </div>
+        </form>
+
+        <!-- 2. FORMULARIO DE REGISTRO (CON CÓDIGO OBLIGATORIO) -->
+        <form id="formRegistro" onsubmit="enviarRegistro(event)" class="space-y-4 hidden">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Correo Electrónico (ID Atleta)</label>
+                <input type="email" id="correo" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="correo@ejemplo.com">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Número de Cuenta (Opcional)</label>
+                <input type="text" id="num_cuenta" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Si eres universitario">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Nombre Completo</label>
+                <input type="text" id="nombre" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="NOMBRE APELLIDO">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Origen / Institución / Club</label>
+                <input type="text" id="origen" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Ej. UNAM, IPN, @entulimite">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Deporte / Disciplina</label>
+                <select id="deporte" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                    <option value="">Selecciona tu deporte...</option>
+                    <option value="Atletismo">Atletismo</option>
+                    <option value="Básquetbol">Básquetbol</option>
+                    <option value="Boxeo">Boxeo</option>
+                    <option value="Clavados">Clavados</option>
+                    <option value="Escalada Deportiva">Escalada Deportiva</option>
+                    <option value="Esgrima">Esgrima</option>
+                    <option value="Flag Football">Flag Football</option>
+                    <option value="Fútbol Soccer">Fútbol Soccer</option>
+                    <option value="Gimnasia Artística">Gimnasia Artística</option>
+                    <option value="Gimnasia Rítmica">Gimnasia Rítmica</option>
+                    <option value="Halterofilia">Halterofilia</option>
+                    <option value="Handball">Handball</option>
+                    <option value="Judo">Judo</option>
+                    <option value="Karate">Karate</option>
+                    <option value="Lucha Olímpica">Lucha Olímpica</option>
+                    <option value="Natación">Natación</option>
+                    <option value="Pentatlón Moderno">Pentatlón Moderno</option>
+                    <option value="Remo">Remo</option>
+                    <option value="Rugby 7">Rugby 7</option>
+                    <option value="Taekwondo">Taekwondo</option>
+                    <option value="Tenis">Tenis</option>
+                    <option value="Tenis de Mesa">Tenis de Mesa</option>
+                    <option value="Tiro con Arco">Tiro con Arco</option>
+                    <option value="Triatlón">Triatlón</option>
+                    <option value="Voleibol de Sala">Voleibol de Sala</option>
+                    <option value="Voleibol de Playa">Voleibol de Playa</option>
+                    <option value="Otro">Otro / Especificar</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Edad</label>
+                    <input type="number" id="edad" required min="1" max="100" oninput="verificarMenor()" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Ej. 18">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Categoría</label>
+                    <select id="categoria" required onchange="verificarMenor()" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                        <option value="">Selecciona...</option>
+                        <option value="Infantil">Infantil</option>
+                        <option value="Juvenil">Juvenil</option>
+                        <option value="Universitario">Universitario</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Olímpico">Olímpico</option>
+                        <option value="Master">Master</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contacto Tutor (Visible y obligatorio si es menor de 18 o Infantil/Juvenil) -->
+            <div id="contenedor-tutor" class="space-y-3 p-3 bg-indigo-50 rounded-md border border-indigo-100" style="display: none;">
+                <p class="text-xs text-indigo-800 font-medium">Al ser menor de edad, enviaremos confirmación al padre, madre o tutor:</p>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Correo del Padre o Tutor *</label>
+                    <input type="email" id="email_tutor" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="tutor@ejemplo.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Teléfono del Padre o Tutor (Opcional)</label>
+                    <input type="tel" id="tel_tutor" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Ej. 5512345678">
+                </div>
+            </div>
+
+            <!-- Contraseña -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Crea tu Contraseña (mín. 6 caracteres)</label>
+                <input type="password" id="password" required minlength="6" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="••••••••">
+            </div>
+
+            <!-- Código de Acceso (Obligatorio) -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Código de Acceso *</label>
+                <input type="text" id="codigo" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 uppercase" placeholder="CÓDIGO">
+            </div>
+
+            <button type="submit" id="btnEnviar" class="w-full py-2 px-4 rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                Completar Registro
+            </button>
+        </form>
+
+        <!-- 3. FORMULARIO DE RECUPERACIÓN DE CONTRASEÑA -->
+        <div id="formRecuperar" class="space-y-4 hidden">
+            <div id="paso1Rec">
+                <label class="block text-sm font-medium text-gray-700">Correo Electrónico registrado</label>
+                <input type="email" id="rec_email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="correo@ejemplo.com">
+                <button type="button" onclick="pedirCodigoRecuperacion()" class="mt-3 w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                    Enviar código de 6 dígitos
+                </button>
+            </div>
+            <div id="paso2Rec" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Código de 6 dígitos</label>
+                    <input type="text" id="rec_token" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="123456">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nueva Contraseña</label>
+                    <input type="password" id="rec_nueva_pass" minlength="6" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="button" onclick="guardarNuevaPass()" class="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-green-600 hover:bg-green-700">
+                    Guardar Nueva Contraseña
+                </button>
+            </div>
+            <div class="text-center pt-2">
+                <button type="button" onclick="cambiarTab('login')" class="text-xs text-gray-600 hover:underline">
+                    ← Volver a Iniciar Sesión
+                </button>
+            </div>
+        </div>
+
+        <div id="mensaje" class="mt-4 text-center text-sm font-medium"></div>
+    </div>
+
+    <script>
+        // Tu URL real de Google Apps Script
+        const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbx96FyG4ljl5wNtNs7Cyvt2aY7e6Q_koYs4inVv5sOpoHZm7EX-y5zSKK0JOpJkfeAO/exec";
+
+        function cambiarTab(tab) {
+            document.getElementById('mensaje').textContent = '';
+            document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('formRegistro').classList.toggle('hidden', tab !== 'registro');
+            document.getElementById('formRecuperar').classList.toggle('hidden', tab !== 'recuperar');
+
+            document.getElementById('tabLogin').className = tab === 'login'
+                ? 'w-1/2 py-2 text-center border-b-2 border-indigo-600 text-indigo-600'
+                : 'w-1/2 py-2 text-center border-b-2 border-transparent text-gray-500 hover:text-gray-700';
+            document.getElementById('tabRegistro').className = tab === 'registro'
+                ? 'w-1/2 py-2 text-center border-b-2 border-indigo-600 text-indigo-600'
+                : 'w-1/2 py-2 text-center border-b-2 border-transparent text-gray-500 hover:text-gray-700';
+        }
+
+        function verificarMenor() {
+            const edad = Number(document.getElementById('edad').value || 0);
+            const categoria = document.getElementById('categoria').value;
+            const contenedor = document.getElementById('contenedor-tutor');
+            const emailTutor = document.getElementById('email_tutor');
+
+            const esMenor = (edad > 0 && edad < 18) || categoria === 'Infantil' || categoria === 'Juvenil';
+            contenedor.style.display = esMenor ? 'block' : 'none';
+            emailTutor.required = esMenor;
+            if (!esMenor) {
+                emailTutor.value = '';
+                document.getElementById('tel_tutor').value = '';
+            }
+        }
+
+        function mostrarMsg(texto, tipo) {
+            const msg = document.getElementById('mensaje');
+            msg.textContent = texto;
+            msg.className = 'mt-4 text-center text-sm font-medium ' +
+                (tipo === 'ok' ? 'text-green-600' : tipo === 'error' ? 'text-red-600' : 'text-gray-600');
+        }
+
+        async function llamarAPI(payload) {
+            const res = await fetch(URL_SCRIPT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            return await res.json();
+        }
+
+        // 1. INICIAR SESIÓN
+        async function iniciarSesion(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnLogin');
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+            mostrarMsg('Validando acceso...', 'info');
+
+            try {
+                const resp = await llamarAPI({
+                    accion: 'login',
+                    identificador: document.getElementById('login_usuario').value.trim(),
+                    password: document.getElementById('login_password').value
+                });
+                if (resp.ok) {
+                    mostrarMsg('¡Bienvenido, ' + resp.atleta.nombre + '!', 'ok');
+                    // Aquí guardas la sesión o rediriges a la evaluación/evolución:
+                    sessionStorage.setItem('atleta_mindcheck', JSON.stringify(resp.atleta));
+                    window.location.href = 'https://entulimite.github.io/mind-check';
+                } else {
+                    mostrarMsg(resp.msg || 'No se pudo iniciar sesión.', 'error');
+                }
+            } catch (e) {
+                mostrarMsg('Error de conexión con el servidor.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Entrar a Mind-Check';
+            }
+        }
+
+        // 2. AUTORREGISTRO CON CÓDIGO OBLIGATORIO
+        async function enviarRegistro(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnEnviar');
+            btn.disabled = true;
+            btn.textContent = 'Procesando...';
+            mostrarMsg('Validando código y creando cuenta...', 'info');
+
+            try {
+                const resp = await llamarAPI({
+                    accion: 'registro',
+                    email: document.getElementById('correo').value.trim().toLowerCase(),
+                    numCuenta: document.getElementById('num_cuenta').value.trim(),
+                    nombre: document.getElementById('nombre').value.trim().toUpperCase(),
+                    origen: document.getElementById('origen').value.trim(),
+                    deporte: document.getElementById('deporte').value,
+                    edad: document.getElementById('edad').value.trim(),
+                    categoria: document.getElementById('categoria').value,
+                    emailTutor: document.getElementById('email_tutor').value.trim().toLowerCase(),
+                    telTutor: document.getElementById('tel_tutor').value.trim(),
+                    password: document.getElementById('password').value,
+                    codigo: document.getElementById('codigo').value.trim().toUpperCase()
+                });
+
+                if (resp.ok) {
+                    mostrarMsg('¡Registro exitoso! Te enviamos un correo de confirmación. VERIFICA TU CORREO SPAM. Ya puedes iniciar sesión.', 'ok');
+                    document.getElementById('formRegistro').reset();
+                    document.getElementById('contenedor-tutor').style.display = 'none';
+                } else {
+                    mostrarMsg(resp.msg || 'No se pudo completar el registro.', 'error');
+                }
+            } catch (e) {
+                mostrarMsg('Error de conexión con el servidor.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Completar Registro';
+            }
+        }
+
+        // 3. RECUPERAR CONTRASEÑA
+        async function pedirCodigoRecuperacion() {
+            const email = document.getElementById('rec_email').value.trim().toLowerCase();
+            if (!email) return mostrarMsg('Ingresa tu correo registrado.', 'error');
+            mostrarMsg('Enviando código...', 'info');
+            try {
+                const resp = await llamarAPI({ accion: 'solicitar_recuperacion', email });
+                if (resp.ok) {
+                    mostrarMsg(resp.msg, 'ok');
+                    document.getElementById('paso1Rec').classList.add('hidden');
+                    document.getElementById('paso2Rec').classList.remove('hidden');
+                } else {
+                    mostrarMsg(resp.msg, 'error');
+                }
+            } catch (e) {
+                mostrarMsg('Error de conexión.', 'error');
+            }
+        }
+
+        async function guardarNuevaPass() {
+            const email = document.getElementById('rec_email').value.trim().toLowerCase();
+            const token = document.getElementById('rec_token').value.trim();
+            const nuevaPassword = document.getElementById('rec_nueva_pass').value;
+            mostrarMsg('Actualizando contraseña...', 'info');
+            try {
+                const resp = await llamarAPI({ accion: 'restablecer_password', email, token, nuevaPassword });
+                if (resp.ok) {
+                    mostrarMsg(resp.msg, 'ok');
+                    document.getElementById('paso1Rec').classList.remove('hidden');
+                    document.getElementById('paso2Rec').classList.add('hidden');
+                    cambiarTab('login');
+                } else {
+                    mostrarMsg(resp.msg, 'error');
+                }
+            } catch (e) {
+                mostrarMsg('Error de conexión.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
